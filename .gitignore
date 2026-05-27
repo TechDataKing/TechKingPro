@@ -1,0 +1,108 @@
+# =========================
+# Visual Studio / WPF / .NET
+# =========================
+
+# Build folders
+bin/
+obj/
+tessdata/
+
+# Release / Publish
+publish/
+Publish/
+Installer/
+Installers/
+Setup/
+Releases/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio cache
+.vs/
+
+# Rider / ReSharper
+_ReSharper*/
+*.DotSettings.user
+
+# Logs
+*.log
+
+# Database files
+*.mdf
+*.ldf
+
+# SQLite local DBs (optional)
+*.db
+*.sqlite
+*.sqlite3
+
+# NuGet
+packages/
+*.nupkg
+
+# App packages
+AppPackages/
+BundleArtifacts/
+
+# Windows thumbnails
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+
+# Backup files
+*.bak
+
+# Test results
+TestResults/
+
+# Generated files
+Generated\ Files/
+
+# ClickOnce
+*.publishsettings
+
+# Azure
+csx/
+*.build.csdef
+
+# Rider
+.idea/
+
+# VS Code
+.vscode/
+
+# Node (if using web tools)
+node_modules/
+
+# Secrets / configs
+appsettings.Development.json
+secrets.json
+
+# Publish profiles (optional)
+Properties/PublishProfiles/
+
+# =========================
+# Ignore installer outputs
+# =========================
+
+*.msi
+*.exe
+*.zip
+
+# =========================
+# Ignore update packages
+# =========================
+
+Updates/
+AutoUpdater/
+
+# Secrets
+TechKingPOS.App/Security/AppSettings.json
+

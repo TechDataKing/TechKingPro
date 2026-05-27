@@ -1,0 +1,738 @@
+<!-- SalesSetupWindow.xaml -->
+<Window x:Class="TechKingPOS.App.SalesSetupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Define Product in Sales"
+        Height="600"
+        Width="800"
+        WindowStartupLocation="CenterScreen"
+        Background="#F3F5F7"
+        ResizeMode="NoResize">
+
+    <Grid Margin="10">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===================================================== -->
+        <!-- HEADER -->
+        <!-- ===================================================== -->
+        <Border Grid.Row="0"
+                Background="#16396B"
+                CornerRadius="8,8,0,0"
+                Padding="15,0">
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal"
+                            VerticalAlignment="Center">
+
+                    <TextBlock Text="🏷"
+                               FontSize="18"
+                               Foreground="White"
+                               Margin="0,0,8,0"/>
+
+                    <TextBlock Text="Define Product in Sales"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="White"/>
+
+                </StackPanel>
+
+                <Button Grid.Column="1"
+                        Width="28"
+                        Height="28"
+                        Content="✕"
+                        FontSize="13"
+                        Foreground="White"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="CloseButton_Click"/>
+
+            </Grid>
+
+        </Border>
+
+        <!-- ===================================================== -->
+        <!-- MAIN CONTENT -->
+        <!-- ===================================================== -->
+        <Border Grid.Row="1"
+                Background="White"
+                BorderBrush="#E5E7EB"
+                BorderThickness="1"
+                Padding="10">
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+                <StackPanel>
+
+                    <!-- ================================================= -->
+                    <!-- PRODUCT + SELLING -->
+                    <!-- ================================================= -->
+                    <Grid Margin="0,0,0,8">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- ============================================= -->
+                        <!-- PRODUCT INFORMATION -->
+                        <!-- ============================================= -->
+                        <Border Grid.Column="0"
+                                Background="White"
+                                BorderBrush="#E5E7EB"
+                                BorderThickness="1"
+                                CornerRadius="10"
+                                Padding="10"
+                                Margin="0,0,5,0">
+
+                            <StackPanel>
+
+                                <TextBlock Text="📦 Product Information"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           Foreground="#1D4ED8"
+                                           Margin="0,0,0,10"/>
+
+                                <!-- PRODUCT -->
+                                <Grid Margin="0,0,0,5">
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="Product"
+                                               VerticalAlignment="Center"
+                                               FontWeight="SemiBold"
+                                               FontSize="13"/>
+
+                                    <Border Grid.Column="1"
+                                            CornerRadius="6"
+                                            BorderBrush="#D1D5DB"
+                                            BorderThickness="1"
+                                            Background="White">
+
+                                        <Grid>
+
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="35"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <TextBox x:Name="ProductTextBox"
+                                                     Height="30"
+                                                     BorderThickness="0"
+                                                     Padding="8,2"
+                                                     VerticalContentAlignment="Center"
+                                                     Background="Transparent"
+                                                     FontSize="13"/>
+
+                                            <Button Grid.Column="1"
+                                                    Content="🔍"
+                                                    Background="Transparent"
+                                                    BorderThickness="0"
+                                                    Cursor="Hand"/>
+
+                                        </Grid>
+
+                                    </Border>
+
+                                </Grid>
+
+                                <!-- BATCH -->
+                                <Grid Margin="0,0,0,5">
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="Batch"
+                                               VerticalAlignment="Center"
+                                               FontWeight="SemiBold"
+                                               FontSize="13"/>
+
+                                    <Border Grid.Column="1"
+                                            CornerRadius="6"
+                                            BorderBrush="#D1D5DB"
+                                            BorderThickness="1"
+                                            Background="White">
+
+                                        <TextBox x:Name="BatchNoTextBox"
+                                                 Height="30"
+                                                 BorderThickness="0"
+                                                 Padding="8,2"
+                                                 VerticalContentAlignment="Center"
+                                                 Background="Transparent"
+                                                 FontSize="13"/>
+
+                                    </Border>
+
+                                </Grid>
+
+                                <!-- TOTAL QTY -->
+                                <Grid Margin="0,0,0,5">
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="90"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="Qty"
+                                               VerticalAlignment="Center"
+                                               FontWeight="SemiBold"
+                                               FontSize="13"/>
+
+                                    <Border Grid.Column="1"
+                                            Margin="0,0,5,0"
+                                            CornerRadius="6"
+                                            BorderBrush="#D1D5DB"
+                                            BorderThickness="1"
+                                            Background="White">
+
+                                        <TextBox x:Name="TotalQtyTextBox"
+                                                 Height="30"
+                                                 BorderThickness="0"
+                                                 Padding="8,2"
+                                                 VerticalContentAlignment="Center"
+                                                 Background="Transparent"
+                                                 FontSize="13"/>
+
+                                    </Border>
+
+                                    <Border Grid.Column="2"
+                                            CornerRadius="6"
+                                            BorderBrush="#D1D5DB"
+                                            BorderThickness="1"
+                                            Background="White">
+
+                                        <ComboBox x:Name="UnitComboBox"
+                                                  Height="30"
+                                                  BorderThickness="0"
+                                                  Padding="5,2"
+                                                  FontSize="13"/>
+
+                                    </Border>
+
+                                </Grid>
+
+                                <!-- TOTAL COST -->
+                                <Grid Margin="0,0,0,5">
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="160"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="Total Cost"
+                                               VerticalAlignment="Center"
+                                               FontWeight="SemiBold"
+                                               FontSize="13"/>
+
+                                    <Border Grid.Column="1"
+                                            CornerRadius="6"
+                                            BorderBrush="#D1D5DB"
+                                            BorderThickness="1"
+                                            Background="White">
+
+                                        <Grid>
+
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="35"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <Border Background="#F3F4F6"
+                                                    CornerRadius="6,0,0,6">
+
+                                                <TextBlock Text="KSh"
+                                                           VerticalAlignment="Center"
+                                                           HorizontalAlignment="Center"
+                                                           FontWeight="Bold"/>
+
+                                            </Border>
+
+                                            <TextBox Grid.Column="1"
+                                                     x:Name="TotalCostTextBox"
+                                                     Height="30"
+                                                     BorderThickness="0"
+                                                     Padding="8,2"
+                                                     VerticalContentAlignment="Center"
+                                                     Background="Transparent"
+                                                     FontSize="13"/>
+
+                                        </Grid>
+
+                                    </Border>
+
+                                </Grid>
+
+                                <!-- COST PER UNIT -->
+                                <Grid Margin="0,0,0,5">
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="160"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="Per Unit"
+                                               VerticalAlignment="Center"
+                                               FontWeight="SemiBold"
+                                               FontSize="13"/>
+
+                                    <Border Grid.Column="1"
+                                            CornerRadius="6"
+                                            BorderBrush="#D1D5DB"
+                                            BorderThickness="1"
+                                            Background="White">
+
+                                        <Grid>
+
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="35"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <Border Background="#F3F4F6"
+                                                    CornerRadius="6,0,0,6">
+
+                                                <TextBlock Text="KSh"
+                                                           VerticalAlignment="Center"
+                                                           HorizontalAlignment="Center"
+                                                           FontWeight="Bold"/>
+
+                                            </Border>
+
+                                            <TextBox Grid.Column="1"
+                                                     x:Name="CostPerUnitTextBox"
+                                                     Height="30"
+                                                     BorderThickness="0"
+                                                     Padding="8,2"
+                                                     VerticalContentAlignment="Center"
+                                                     Background="Transparent"
+                                                     FontSize="13"/>
+
+                                        </Grid>
+
+                                    </Border>
+
+                                </Grid>
+
+                                <!-- DATE -->
+                                <Grid>
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="160"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="Prepared"
+                                               VerticalAlignment="Center"
+                                               FontWeight="SemiBold"
+                                               FontSize="13"/>
+
+                                    <Border Grid.Column="1"
+                                            CornerRadius="6"
+                                            BorderBrush="#D1D5DB"
+                                            BorderThickness="1"
+                                            Background="White">
+
+                                        <DatePicker x:Name="PreparedDatePicker"
+                                                    Height="30"
+                                                    BorderThickness="0"
+                                                    Padding="5,1"
+                                                    FontSize="13"/>
+
+                                    </Border>
+
+                                </Grid>
+
+                            </StackPanel>
+
+                        </Border>
+
+                        <!-- ============================================= -->
+                        <!-- SELLING MODE -->
+                        <!-- ============================================= -->
+                        <Border Grid.Column="1"
+                                Background="White"
+                                BorderBrush="#E5E7EB"
+                                BorderThickness="1"
+                                CornerRadius="10"
+                                Padding="10"
+                                Margin="5,0,0,0">
+
+                            <StackPanel>
+
+                                <TextBlock Text="🏷 Selling Mode"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           Foreground="#1D4ED8"
+                                           Margin="0,0,0,10"/>
+
+                                <!-- SELL AS -->
+                                <Grid Margin="0,0,0,5">
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="Sell As"
+                                               VerticalAlignment="Center"
+                                               FontWeight="SemiBold"
+                                               FontSize="13"/>
+
+                                    <Button Grid.Column="1"
+                                            x:Name="WholeButton"
+                                            Content="📦 Whole"
+                                            Height="30"
+                                            Margin="0,0,5,0"
+                                            Background="#EFF6FF"
+                                            Foreground="#2563EB"
+                                            BorderBrush="#3B82F6"
+                                            BorderThickness="1"
+                                            Cursor="Hand"
+                                            FontWeight="SemiBold"
+                                            Click="WholeButton_Click">
+
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}"
+                                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                                        CornerRadius="6">
+                                                    <ContentPresenter HorizontalAlignment="Center"
+                                                                      VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Button.Template>
+
+                                    </Button>
+
+                                    <Button Grid.Column="2"
+                                            x:Name="SplitButton"
+                                            Content="◫ Split"
+                                            Height="30"
+                                            Background="White"
+                                            Foreground="#6B7280"
+                                            BorderBrush="#D1D5DB"
+                                            BorderThickness="1"
+                                            Cursor="Hand"
+                                            FontWeight="SemiBold"
+                                            Click="SplitButton_Click">
+
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}"
+                                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                                        CornerRadius="6">
+                                                    <ContentPresenter HorizontalAlignment="Center"
+                                                                      VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Button.Template>
+
+                                    </Button>
+
+                                </Grid>
+
+                        
+
+                                <!-- RETAIL -->
+                                <Grid Margin="0,0,0,5">
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="160"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="Retail Price"
+                                               VerticalAlignment="Center"
+                                               FontWeight="SemiBold"
+                                               FontSize="13"/>
+
+                                    <Border Grid.Column="1"
+                                            CornerRadius="6"
+                                            BorderBrush="#D1D5DB"
+                                            BorderThickness="1"
+                                            Background="White">
+
+                                        <TextBox x:Name="RetailMarkupTextBox"
+                                                 Height="30"
+                                                 BorderThickness="0"
+                                                 Padding="8,2"
+                                                 VerticalContentAlignment="Center"
+                                                 Background="Transparent"
+                                                 FontSize="13"/>
+
+                                    </Border>
+
+                                </Grid>
+
+                                <!-- WHOLESALE -->
+                                <Grid Margin="0,0,0,5">
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="160"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="Wholesale Price"
+                                               VerticalAlignment="Center"
+                                               FontWeight="SemiBold"
+                                               FontSize="13"/>
+
+                                    <Border Grid.Column="1"
+                                            CornerRadius="6"
+                                            BorderBrush="#D1D5DB"
+                                            BorderThickness="1"
+                                            Background="White">
+
+                                        <TextBox x:Name="WholesaleMarkupTextBox"
+                                                 Height="30"
+                                                 BorderThickness="0"
+                                                 Padding="8,2"
+                                                 VerticalContentAlignment="Center"
+                                                 Background="Transparent"
+                                                 FontSize="13"/>
+
+                                    </Border>
+
+                                </Grid>
+
+                            </StackPanel>
+
+                        </Border>
+
+                    </Grid>
+
+                    <!-- ================================================= -->
+                    <!-- SPLIT GRID -->
+                    <!-- ================================================= -->
+                    <Border x:Name="SplitConfigurationBorder"
+                            Background="White"
+                            BorderBrush="#E5E7EB"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="10"
+                            Margin="0,0,0,8">
+
+                        <Grid>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- TOP -->
+                            <Grid Margin="0,0,0,8">
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="▦ Split Configuration"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           Foreground="#1D4ED8"/>
+
+                                <Button Grid.Column="1"
+                                        x:Name="AddSplitButton"
+                                        Content="+ Add Split"
+                                        Width="110"
+                                        Height="30"
+                                        Background="#16A34A"
+                                        Foreground="White"
+                                        BorderThickness="0"
+                                        Cursor="Hand"
+                                        FontWeight="SemiBold"
+                                        Click="AddSplitButton_Click">
+
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}"
+                                                    CornerRadius="6">
+                                                <ContentPresenter HorizontalAlignment="Center"
+                                                                  VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Button.Template>
+
+                                </Button>
+
+                            </Grid>
+
+                            <!-- GRID -->
+                            <DataGrid Grid.Row="1"
+                                      x:Name="SplitGrid"
+                                      AutoGenerateColumns="False"
+                                      CanUserAddRows="False"
+                                      HeadersVisibility="Column"
+                                      RowHeight="26"
+                                      ColumnHeaderHeight="24"
+                                      FontSize="12"
+                                      BorderThickness="0"
+                                      GridLinesVisibility="Horizontal">
+
+                                <DataGrid.Columns>
+
+                                    <DataGridTextColumn Header="Split Name"
+                                                        Width="*"
+                                                        Binding="{Binding SplitName}"/>
+
+                                    <DataGridTextColumn Header="Qty"
+                                                        Width="70"
+                                                        Binding="{Binding Qty}"/>
+
+                                    <DataGridTextColumn Header="Unit"
+                                                        Width="70"
+                                                        Binding="{Binding Unit}"/>
+
+                                    <DataGridTextColumn Header="Cost"
+                                                        Width="90"
+                                                        Binding="{Binding CostPerUnit}"/>
+
+                                    <DataGridTextColumn Header="Retail"
+                                                        Width="90"
+                                                        Binding="{Binding RetailPrice}"/>
+
+                                    <DataGridTextColumn Header="Wholesale"
+                                                        Width="90"
+                                                        Binding="{Binding WholesalePrice}"/>
+
+                                    <DataGridTemplateColumn Header="Action"
+                                                            Width="90">
+
+                                        <DataGridTemplateColumn.CellTemplate>
+
+                                            <DataTemplate>
+
+                                                <StackPanel Orientation="Horizontal"
+                                                            HorizontalAlignment="Center">
+
+                                                    <Button Content="✎"
+                                                            Width="28"
+                                                            Height="28"
+                                                            Margin="0,0,4,0"
+                                                            Background="White"
+                                                            Foreground="#2563EB"
+                                                            BorderBrush="#D1D5DB"
+                                                            BorderThickness="1"/>
+
+                                                    <Button Content="🗑"
+                                                            Width="28"
+                                                            Height="28"
+                                                            Background="White"
+                                                            Foreground="#DC2626"
+                                                            BorderBrush="#FECACA"
+                                                            BorderThickness="1"
+                                                            Click="DeleteSplit_Click"
+                                                            Tag="{Binding}"/>
+
+                                                </StackPanel>
+
+                                            </DataTemplate>
+
+                                        </DataGridTemplateColumn.CellTemplate>
+
+                                    </DataGridTemplateColumn>
+
+                                </DataGrid.Columns>
+
+                            </DataGrid>
+
+                        </Grid>
+
+                    </Border>
+
+                </StackPanel>
+
+            </ScrollViewer>
+
+        </Border>
+
+        <!-- ===================================================== -->
+        <!-- FOOTER -->
+        <!-- ===================================================== -->
+        <Grid Grid.Row="2"
+              Margin="0,10,0,0">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="1"
+                    x:Name="CancelButton"
+                    Content="Cancel"
+                    Width="120"
+                    Height="34"
+                    Margin="0,0,10,0"
+                    Background="White"
+                    Foreground="#374151"
+                    BorderBrush="#D1D5DB"
+                    BorderThickness="1"
+                    Cursor="Hand"
+                    FontWeight="SemiBold"
+                    Click="CancelButton_Click">
+
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+
+            </Button>
+
+            <Button Grid.Column="2"
+                    x:Name="SaveButton"
+                    Content="✈ Save &amp; Push to Sales"
+                    Width="200"
+                    Height="34"
+                    Background="#16A34A"
+                    Foreground="White"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    FontWeight="SemiBold"
+                    Click="SaveButton_Click">
+
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+
+            </Button>
+
+        </Grid>
+
+    </Grid>
+
+</Window>

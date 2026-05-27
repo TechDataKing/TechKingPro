@@ -1,0 +1,422 @@
+<Window x:Class="TechKingPOS.App.ProductionReportWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Production Reports"
+        Height="720"
+        Width="1350"
+        WindowStartupLocation="CenterScreen"
+        Background="#F3F5F7">
+
+    <Grid Margin="8">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- HEADER -->
+        <Border Background="#1F3654"
+                Height="30"
+                CornerRadius="6"
+                Padding="8,0"
+                Margin="0,0,0,6">
+
+            <TextBlock Text="Production Reports"
+                       Foreground="White"
+                       FontWeight="Bold"
+                       FontSize="14"
+                       VerticalAlignment="Center"/>
+        </Border>
+
+        <!-- TOP ACTION BUTTONS -->
+        <Grid Grid.Row="1"
+              Margin="0,0,0,6">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Text="Production Analysis &amp; Monitoring"
+                       FontWeight="SemiBold"
+                       FontSize="13"
+                       VerticalAlignment="Center"
+                       Foreground="#334155"/>
+
+            <StackPanel Grid.Column="1"
+                        Orientation="Horizontal">
+
+                <!-- EXPORT PDF -->
+                <Button x:Name="ExportPdfButton"
+                        Content="📄 Export PDF"
+                        Width="120"
+                        Height="28"
+                        Margin="0,0,6,0"
+                        Background="#DC2626"
+                        Foreground="White"
+                        BorderThickness="0"
+                        FontWeight="SemiBold"
+                        Click="ExportPdfButton_Click">
+
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}"
+                                    CornerRadius="6">
+                                <ContentPresenter HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <!-- EXPORT EXCEL -->
+                <Button x:Name="ExportExcelButton"
+                        Content="📊 Export Excel"
+                        Width="130"
+                        Height="28"
+                        Margin="0,0,6,0"
+                        Background="#16A34A"
+                        Foreground="White"
+                        BorderThickness="0"
+                        FontWeight="SemiBold"
+                        Click="ExportExcelButton_Click">
+
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}"
+                                    CornerRadius="6">
+                                <ContentPresenter HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <!-- PRINT -->
+                <Button x:Name="PrintButton"
+                        Content="🖨 Print"
+                        Width="100"
+                        Height="28"
+                        Background="#2563EB"
+                        Foreground="White"
+                        BorderThickness="0"
+                        FontWeight="SemiBold"
+                        Click="PrintButton_Click">
+
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}"
+                                    CornerRadius="6">
+                                <ContentPresenter HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+            </StackPanel>
+
+        </Grid>
+
+        <!-- MAIN CONTENT -->
+        <Border Grid.Row="2"
+                Background="White"
+                CornerRadius="10"
+                BorderBrush="#DCE1E7"
+                BorderThickness="1"
+                Padding="6">
+
+            <TabControl x:Name="ProductionReportTabControl">
+
+                <!-- MATERIAL USAGE -->
+                <TabItem Header="1. Material Usage">
+
+                    <Grid Margin="8">
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- FILTERS -->
+                        <Border Background="#F8FAFC"
+                                BorderBrush="#E2E8F0"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="8"
+                                Margin="0,0,0,6">
+
+                            <Grid>
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="110"/>
+                                    <ColumnDefinition Width="130"/>
+                                    <ColumnDefinition Width="110"/>
+                                    <ColumnDefinition Width="130"/>
+                                    <ColumnDefinition Width="110"/>
+                                    <ColumnDefinition Width="180"/>
+                                    <ColumnDefinition Width="100"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="From"
+                                           VerticalAlignment="Center"/>
+
+                                <Border Grid.Column="1"
+                                        CornerRadius="5"
+                                        BorderBrush="#D1D5DB"
+                                        BorderThickness="1"
+                                        Margin="4,0">
+
+                                    <DatePicker x:Name="UsageFromDatePicker"
+                                                BorderThickness="0"
+                                                Height="26"/>
+                                </Border>
+
+                                <TextBlock Grid.Column="2"
+                                           Text="To"
+                                           VerticalAlignment="Center"
+                                           Margin="10,0,0,0"/>
+
+                                <Border Grid.Column="3"
+                                        CornerRadius="5"
+                                        BorderBrush="#D1D5DB"
+                                        BorderThickness="1"
+                                        Margin="4,0">
+
+                                    <DatePicker x:Name="UsageToDatePicker"
+                                                BorderThickness="0"
+                                                Height="26"/>
+                                </Border>
+
+                                <TextBlock Grid.Column="4"
+                                           Text="Product"
+                                           VerticalAlignment="Center"
+                                           Margin="10,0,0,0"/>
+
+                                <Border Grid.Column="5"
+                                        CornerRadius="5"
+                                        BorderBrush="#D1D5DB"
+                                        BorderThickness="1"
+                                        Margin="4,0">
+
+                                    <ComboBox x:Name="UsageProductComboBox"
+                                              BorderThickness="0"
+                                              Height="26"/>
+                                </Border>
+
+                                <Button Grid.Column="6"
+                                        Content="Search"
+                                        Height="26"
+                                        Margin="8,0,0,0"
+                                        Background="#2563EB"
+                                        Foreground="White"
+                                        BorderThickness="0"
+                                        Click="LoadMaterialUsageReport_Click">
+
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}"
+                                                    CornerRadius="5">
+                                                <ContentPresenter HorizontalAlignment="Center"
+                                                                  VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+
+                            </Grid>
+
+                        </Border>
+
+                        <!-- GRID -->
+                        <DataGrid Grid.Row="1"
+                                  x:Name="MaterialUsageGrid"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False"
+                                  HeadersVisibility="Column"
+                                  RowHeight="24"
+                                  IsReadOnly="True"
+                                  ColumnHeaderHeight="26"
+                                  FontSize="12"
+                                  GridLinesVisibility="Horizontal"
+                                  BorderThickness="1"
+                                  BorderBrush="#E2E8F0">
+
+                            <DataGrid.Columns>
+
+                                <DataGridTextColumn Header="Raw Material"
+                                                    Width="*"
+                                                    Binding="{Binding Material}"/>
+
+                                <DataGridTextColumn Header="Unit"
+                                                    Width="80"
+                                                    Binding="{Binding Unit}"/>
+
+                                <DataGridTextColumn Header="Planned Qty"
+                                                    Width="120"
+                                                    Binding="{Binding PlannedQty}"/>
+
+                                <DataGridTextColumn Header="Actual Qty"
+                                                    Width="120"
+                                                    Binding="{Binding ActualQty}"/>
+
+                                <DataGridTextColumn Header="Variance"
+                                                    Width="120"
+                                                    Binding="{Binding Variance}"/>
+
+                                <DataGridTextColumn Header="Variance %"
+                                                    Width="120"
+                                                    Binding="{Binding VariancePercent}"/>
+
+                            </DataGrid.Columns>
+
+                        </DataGrid>
+
+                    </Grid>
+
+                </TabItem>
+
+                <!-- PRODUCTION HISTORY -->
+                <TabItem Header="2. Production History">
+
+                    <Grid Margin="8">
+
+                        <DataGrid x:Name="ProductionHistoryGrid"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False"
+                                  GridLinesVisibility="Horizontal"
+                                  RowHeight="24"
+                                  IsReadOnly="True"
+                                  ColumnHeaderHeight="26"
+                                  FontSize="12">
+
+                            <DataGrid.Columns>
+
+                                <DataGridTextColumn Header="Batch No."
+                                                    Width="150"
+                                                    Binding="{Binding BatchNo}"/>
+
+                                <DataGridTextColumn Header="Product"
+                                                    Width="*"
+                                                    Binding="{Binding Product}"/>
+
+                                <DataGridTextColumn Header="Planned Qty"
+                                                    Width="120"
+                                                    Binding="{Binding PlannedQty}"/>
+
+                                <DataGridTextColumn Header="Actual Qty"
+                                                    Width="120"
+                                                    Binding="{Binding ActualQty}"/>
+
+                                <DataGridTextColumn Header="Start Date"
+                                                    Width="150"
+                                                    Binding="{Binding StartDate}"/>
+
+                                <DataGridTextColumn Header="End Date"
+                                                    Width="150"
+                                                    Binding="{Binding EndDate}"/>
+
+                                <DataGridTextColumn Header="Status"
+                                                    Width="120"
+                                                    Binding="{Binding Status}"/>
+
+                            </DataGrid.Columns>
+
+                        </DataGrid>
+
+                    </Grid>
+
+                </TabItem>
+
+                <!-- COST REPORT -->
+                <TabItem Header="3. Cost Per Product">
+
+                    <Grid Margin="8">
+
+                        <DataGrid x:Name="CostPerProductGrid"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False"
+                                  RowHeight="24"
+                                  IsReadOnly="True"
+                                  GridLinesVisibility="Horizontal"
+                                  ColumnHeaderHeight="26"
+                                  FontSize="12">
+
+                            <DataGrid.Columns>
+
+                                <DataGridTextColumn Header="Product"
+                                                    Width="*"
+                                                    Binding="{Binding Product}"/>
+
+                                <DataGridTextColumn Header="Total Produced"
+                                                    Width="150"
+                                                    Binding="{Binding TotalProduced}"/>
+
+                                <DataGridTextColumn Header="Total Material Cost"
+                                                    Width="180"
+                                                    Binding="{Binding TotalMaterialCost}"/>
+
+                                <DataGridTextColumn Header="Cost Per Unit"
+                                                    Width="150"
+                                                    Binding="{Binding CostPerUnit}"/>
+
+                            </DataGrid.Columns>
+
+                        </DataGrid>
+
+                    </Grid>
+
+                </TabItem>
+
+                <!-- WASTAGE -->
+                <TabItem Header="4. Wastage Tracking">
+
+                    <Grid Margin="8">
+
+                        <DataGrid x:Name="WastageGrid"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False"
+                                  RowHeight="24"
+                                  GridLinesVisibility="Horizontal"
+                                  IsReadOnly="True"
+                                  ColumnHeaderHeight="26"
+                                  FontSize="12">
+
+                            <DataGrid.Columns>
+
+                                <DataGridTextColumn Header="Raw Material"
+                                                    Width="*"
+                                                    Binding="{Binding Material}"/>
+
+                                <DataGridTextColumn Header="Unit"
+                                                    Width="80"
+                                                    Binding="{Binding Unit}"/>
+
+                                <DataGridTextColumn Header="Total Variance"
+                                                    Width="140"
+                                                    Binding="{Binding TotalVariance}"/>
+
+                                <DataGridTextColumn Header="Variance %"
+                                                    Width="140"
+                                                    Binding="{Binding VariancePercent}"/>
+
+                                <DataGridTextColumn Header="Status"
+                                                    Width="140"
+                                                    Binding="{Binding Status}"/>
+
+                            </DataGrid.Columns>
+
+                        </DataGrid>
+
+                    </Grid>
+
+                </TabItem>
+
+            </TabControl>
+
+        </Border>
+
+    </Grid>
+
+</Window>

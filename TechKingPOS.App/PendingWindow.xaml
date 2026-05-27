@@ -1,0 +1,63 @@
+<Window x:Class="TechKingPOS.App.PendingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Pending Transactions"
+        WindowStartupLocation="Manual"
+        Height ="450"
+        Width="800">
+
+     <Grid>
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="1*" />
+        <ColumnDefinition Width="1.2*" />
+    </Grid.ColumnDefinitions>
+
+    <!-- LEFT: Pending -->
+    <DataGrid x:Name="PendingGrid" Grid.Column="0" AutoGenerateColumns="False">
+        <DataGrid.Columns>
+            <DataGridTextColumn Header="Receipt" Binding="{Binding Receipt}" />
+            <DataGridTextColumn Header="Amount" Binding="{Binding Total}" />
+        </DataGrid.Columns>
+    </DataGrid>
+
+    <!-- RIGHT: Messages -->
+    <DataGrid x:Name="MessagesGrid" Grid.Column="1" AutoGenerateColumns="False" SelectionChanged="MessagesGrid_SelectionChanged">
+        <DataGrid.Columns>
+
+            <!-- RADIO SELECT -->
+            <DataGridTemplateColumn Width="40">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <RadioButton
+                            GroupName="MsgSelect"
+                            IsChecked="{Binding IsSelected, Mode=TwoWay}" />
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+
+            <DataGridTextColumn Header="Code" Binding="{Binding Code}" />
+            <DataGridTextColumn Header="Amount" Binding="{Binding Amount}" />
+            <DataGridTextColumn Header="Sender" Binding="{Binding Sender}" />
+
+        </DataGrid.Columns>
+    </DataGrid>
+
+    <!-- BUTTONS -->
+    <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Bottom"
+                Margin="10">
+
+        <Button Content="Match Selected Message"
+                Click="Match_Click"
+                IsDefault="False"
+                Focusable="False"
+                Margin="10"/>
+
+        <Button Content="Refresh"
+                Click="Refresh_Click"
+                Margin="10"/>
+
+    </StackPanel>
+</Grid>
+</Window>
